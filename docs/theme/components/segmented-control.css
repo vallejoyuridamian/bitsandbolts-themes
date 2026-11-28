@@ -60,3 +60,14 @@
   justify-content: center;
   padding: 4px 12px;
 }
+
+.bb-segmented-control--unfilled,
+.bb-segmented-control--unfilled > .bb-segmented-control__item,
+.bb-segmented-control--unfilled > .bb-segmented-control__item.active {
+  background: transparent;
+}
+
+.bb-segmented-control--unfilled > .bb-segmented-control__item,
+.bb-segmented-control--unfilled > .bb-segmented-control__item.active {
+  box-shadow: none;
+}

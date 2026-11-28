@@ -41,7 +41,7 @@ export function backgroundEditorMarkup({
     ? `<button class="bb-background-editor__inherit bb-workspace-control-button" type="button" data-bb-background-editor-role="clear-own">${escapeHtml(inheritLabel)}</button>`
     : '';
   const scope = showScope
-    ? `<div class="bb-background-editor__scope bb-segmented-control" role="group" aria-label="Background editing scope">
+    ? `<div class="bb-background-editor__scope bb-segmented-control bb-segmented-control--unfilled" role="group" aria-label="Background editing scope">
       <button class="bb-segmented-control__item" type="button" aria-pressed="false" data-bb-background-editor-scope="project">Project</button>
       <button class="bb-segmented-control__item active" type="button" aria-pressed="true" data-bb-background-editor-scope="surface">${escapeHtml(itemScopeLabel)}</button>
     </div>`

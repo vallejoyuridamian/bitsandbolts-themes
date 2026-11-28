@@ -59,3 +59,89 @@
     transition-duration: 0.01ms;
   }
 }
+
+.bb-media-set {
+  margin: clamp(2.5rem, 6vw, 5rem) auto var(--bb-spacing-5);
+  max-inline-size: 60rem;
+}
+
+.bb-media-set[data-bb-media-set-pending] {
+  visibility: hidden;
+}
+
+.bb-media-set[data-bb-media-set] > .bb-content-hero {
+  row-gap: var(--bb-spacing-2);
+}
+
+.bb-media-set__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-spacing-3);
+  justify-items: center;
+}
+
+.bb-media-set__set {
+  inline-size: min(100%, 50rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-spacing-1);
+  aspect-ratio: 2.25;
+  min-inline-size: 0;
+}
+
+.bb-media-set__set img {
+  display: block;
+  max-inline-size: calc((100% - 3 * var(--bb-spacing-1)) / 4);
+  max-block-size: 100%;
+  block-size: 100%;
+  inline-size: auto;
+  object-fit: contain;
+  border-radius: var(--bb-radius-sm);
+}
+
+.bb-media-set__choices {
+  display: flex;
+  align-items: center;
+  inline-size: min(100%, 50rem);
+  gap: var(--bb-spacing-2);
+}
+
+.bb-media-set__choice.bb-media-card {
+  flex: var(--bb-media-set-strip-width) 1 0%;
+  display: block;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bb-radius-sm);
+  background: transparent;
+}
+
+.bb-media-set__choice > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: inherit;
+}
+
+.bb-media-set__choice[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bb-v2-color-border-focus-ring);
+}
+
+.bb-media-set__body > [data-bb-media-set-action] {
+  justify-self: center;
+  margin-block-start: var(--bb-spacing-2);
+}
+
+@media (max-width: 540px) {
+  .bb-media-set__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bb-media-set__set {
+    display: grid;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    aspect-ratio: 9 / 16;
+  }
+  .bb-media-set__set img { max-inline-size: 100%; inline-size: 100%; }
+}

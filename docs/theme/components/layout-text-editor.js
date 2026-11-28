@@ -85,6 +85,13 @@ export function layoutTextEditorNoColorMarkup({
   return `<button type="button" class="theme-swatch bb-color-swatch-original bb-cut-corner-swatch" aria-label="${escapeHtml(resolvedLabel)}" title="None"${selected ? ' aria-pressed="true"' : ''}${attributesMarkup(attributes)}>${semanticIconMarkup('close')}</button>`;
 }
 
+export function colorSwatchHelp({
+  color = '',
+  label = 'Color'
+} = {}) {
+  return `${String(label || 'Color').trim()}: ${String(color || '').trim().toUpperCase()}`;
+}
+
 export function layoutTextEditorColorSwatchMarkup({
   attributes = {},
   color = '',

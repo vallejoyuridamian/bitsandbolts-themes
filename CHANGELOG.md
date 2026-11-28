@@ -1,5 +1,9 @@
 # Bits and Bolts Themes - Changelog
 
+## 2026-11-28 Shared media-set and editor recipes
+
+Added the responsive media-set selector and pending reveal, unfilled segmented control variant, selected Theme card outline and shared swatch help. Disabled and pending buttons preserve their variant typography. Generated web and showcase artifacts match source.
+
 ## 2026-11-24 Supplemental Arabic and Hebrew typography
 
 Shared web typography now includes licensed regular and bold Arabic and Hebrew faces. The source assets, generated web distribution and showcase carry the faces and license together. Cluna Studio shipped the typography in frontend bf2d86ec and renderer 57. The consumer accepted its Winter localization retest.

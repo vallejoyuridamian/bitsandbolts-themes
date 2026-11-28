@@ -413,10 +413,16 @@ test('landing recipes consume semantic typography roles without synthesizing Ult
     navbarCss,
     /\.bb-navbar__brand small\s*\{[^}]*font-family:\s*var\(--bb-v2-type-caption-family\);[^}]*font-weight:\s*var\(--bb-v2-type-caption-font-weight,/s
   );
+});
+
+test('neon buttons keep display typography when disabled or pending', () => {
   assert.match(
     buttonCss,
     /\.bb-btn-neon\s*\{[^}]*font-family:\s*var\(--bb-v2-type-display-family\);[^}]*font-weight:\s*var\(--bb-v2-type-display-font-weight,[^}]*letter-spacing:\s*var\(--bb-v2-type-display-letter-spacing, 0\);/s
   );
+  const disabledButtonRule = buttonCss.match(/\.bb-btn:disabled\s*\{([^}]*)\}/s)?.[1];
+  assert.ok(disabledButtonRule);
+  assert.doesNotMatch(disabledButtonRule, /(?:font(?:-[a-z-]+)?|line-height|letter-spacing)\s*:/i);
 });
 
 test('editable Theme detail identifies the mode and always exposes a reference-image action', () => {

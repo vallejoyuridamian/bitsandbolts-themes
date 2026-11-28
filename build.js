@@ -16,6 +16,7 @@
  */
 
 import { assertRouterAgnosticComponent } from './scripts/component-boundary.mjs';
+import { generatedIconStylesheet, webComponentFiles } from './lib/web-components.mjs';
 import { generateContentIcons } from './scripts/content-icon-geometry.mjs';
 import { assertCatalogFontRoles, THEME_FONT_ROLES } from './components/theme-roles.js';
 import StyleDictionary from 'style-dictionary';
@@ -637,11 +638,9 @@ const COMPONENTS_SRC  = 'components';
 const COMPONENTS_DIST = 'dist/web/components';
 rmSync(COMPONENTS_DIST, { force: true, recursive: true });
 mkdirSync(COMPONENTS_DIST, { recursive: true });
-for (const file of readdirSync(COMPONENTS_SRC)) {
-  if (file.endsWith('.css') || file.endsWith('.js')) {
-    copyFileSync(join(COMPONENTS_SRC, file), join(COMPONENTS_DIST, file));
-    process.stdout.write(`  [components/${file}] done\n`);
-  }
+for (const file of webComponentFiles(COMPONENTS_SRC)) {
+  copyFileSync(join(COMPONENTS_SRC, file), join(COMPONENTS_DIST, file));
+  process.stdout.write(`  [components/${file}] done\n`);
 }
 
 // Copy icon assets to dist for use in apps
@@ -657,7 +656,7 @@ for (const file of readdirSync(ICONS_SRC)) {
 }
 
 // Generate dependency-free semantic icon assets from supported packages.
-const SEMANTIC_ICON_CSS = join(COMPONENTS_DIST, 'semantic-icons.css');
+const SEMANTIC_ICON_CSS = join(COMPONENTS_DIST, generatedIconStylesheet);
 const FONT_AWESOME_FAMILY = 'font-awesome-solid';
 const LOCAL_VECTOR_ICON_FAMILIES = new Set(['bitsandbolts-theme']);
 const GENERATED_VECTOR_ICON_FAMILIES = new Set([

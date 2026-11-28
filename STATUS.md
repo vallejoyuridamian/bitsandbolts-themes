@@ -1,5 +1,7 @@
 # Bits and Bolts Themes: Status
 
+The local Studio checkpoint consumes the shared media-set picker, button typography, segmented scope, selected Theme outline and swatch help. Source and generated outputs match. Studio’s acquisition plan owns post-migration appearance and publication gates.
+
 Shared media-card skeletons, attention pulse and pending text-action feedback have matching generated web and showcase outputs. The owner regenerated Themes and accepted ordinary local Studio Vault and Delete behavior. Local chat-link and new-category acceptance remain parked. Control: ../appscreen-studio/docs/CLUNA_MCP_COMPOSITION_PLAN.md.
 
 Cluna consumes the licensed Arabic and Hebrew faces through shared web typography. Current delivery and remaining integration gates are recorded in ../appscreen-studio/docs/CLUNA_MCP_COMPOSITION_PLAN.md.

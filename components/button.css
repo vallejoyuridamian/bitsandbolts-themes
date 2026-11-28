@@ -40,8 +40,6 @@
 .bb-btn:disabled {
   cursor: not-allowed;
   opacity: 1;
-  font-family: var(--bb-font-family-interface);
-  font-weight: var(--bb-font-weight-medium);
 }
 
 .bb-btn-filled:disabled {
