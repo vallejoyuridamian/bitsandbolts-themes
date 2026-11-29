@@ -1,6 +1,30 @@
 /* First-party font assets. Theme tokens name exactly one family per role. */
 
 @font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit_variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Exo 2";
+  src: url("../fonts/exo_2_variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Exo 2";
+  src: url("../fonts/exo_2_italic_variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
   font-family: "Plus Jakarta Sans";
   src: url("../fonts/plus_jakarta_sans_400.ttf") format("truetype");
   font-weight: 400;

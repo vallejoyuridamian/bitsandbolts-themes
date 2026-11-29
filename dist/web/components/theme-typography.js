@@ -1,6 +1,29 @@
 export { fontCapabilities, fontFaceSupportsWeight, fontFamilyKey } from './font-capabilities.js';
 
-import { THEME_FONT_ROLES } from './theme-roles.js';
+import { THEME_FONT_ROLES, themeSemanticColorVariable } from './theme-roles.js';
+// Catalog family names are data. CSS declarations and native font requests
+// consume the same serialized value, including names with standalone numbers.
+export function cssFontFamily(value = '') {
+  const normalized = String(value || '')
+    .trim()
+    .replace(/[\u0000-\u001f\u007f]/g, ' ');
+  if (/^[a-z_][a-z0-9_-]*(?: [a-z_][a-z0-9_-]*)*$/i.test(normalized)
+    && !/^(?:inherit|initial|unset|revert|revert-layer|default|serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace|ui-rounded|emoji|math|fangsong)$/i.test(normalized)) return normalized;
+  return `"${normalized.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
+}
+
+export function themeTypographyFamilyVariables({ families, styles = {}, specimens = [] }) {
+  const variables = {};
+  for (const [role, family] of Object.entries(families)) {
+    variables[`--bb-v2-font-family-${role}`] = cssFontFamily(family);
+  }
+  for (const [id, style] of [...Object.entries(styles), ...specimens.map(item => [item.id, item])]) {
+    const family = families[style.familyRole];
+    if (family) variables[themeSemanticColorVariable(`type.${id}.family`)] = cssFontFamily(family);
+  }
+  return variables;
+}
+
 export const THEME_TYPOGRAPHY_ROLES = THEME_FONT_ROLES;
 export const THEME_TYPOGRAPHY_VARIANT_NAMES = Object.freeze(['bold', 'italic', 'underline']);
 export const THEME_TEXT_STYLE_PRESET_REFERENCE_WIDTH = 1080;

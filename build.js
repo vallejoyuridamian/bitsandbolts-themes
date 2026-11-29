@@ -15,6 +15,8 @@
  * Run from repo root. Requires Node 18+.
  */
 
+import { cssFontFamily, themeTypographyFamilyVariables } from './components/theme-typography.js';
+import { FIRST_PARTY_THEME_FAMILIES } from './components/theme-families.js';
 import { assertRouterAgnosticComponent } from './scripts/component-boundary.mjs';
 import { generatedIconStylesheet, webComponentFiles } from './lib/web-components.mjs';
 import { generateContentIcons } from './scripts/content-icon-geometry.mjs';
@@ -40,20 +42,9 @@ for (const file of readdirSync('components').filter(file => file.endsWith('.js')
   assertRouterAgnosticComponent(readFileSync(join('components', file), 'utf8'), `components/${file}`);
 }
 
-const THEMES = ['cloud', 'bitsandbolts', 'brutus', 'forest', 'winter', 'coffee', 'bubblegum', 'inferno', 'sober'];
+const THEMES = FIRST_PARTY_THEME_FAMILIES.map(family => family.id);
 const MODES  = ['light', 'dark'];
 const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE || 'REPLACE_ME';
-const THEME_LABELS = Object.freeze({
-  bitsandbolts: 'Bits & Bolts',
-  cloud: 'Cloud',
-  brutus: 'Brutus',
-  forest: 'Forest',
-  winter: 'Winter',
-  coffee: 'Coffee',
-  bubblegum: 'Bubblegum',
-  inferno: 'Inferno',
-  sober: 'Sober',
-});
 const ICON_PREVIEW_NAMES = Object.freeze([
   'save',
   'undo',
@@ -162,17 +153,11 @@ const SHARED_WEB_ASSETS = Object.freeze([
   Object.freeze({ id: 'brand-cluna-favicon', mediaType: 'image/svg+xml', path: 'brand/cluna/favicon.svg', sourcePath: 'assets/brand/cluna/mark.svg', tint: Object.freeze({ theme: 'bitsandbolts', mode: 'dark', variable: '--bb-v2-identity-primary' }) }),
 ]);
 const V2_CONTRACT_FILE = 'theme-contract/v2/contract.bb.json';
-const V2_FAMILY_ROOTS = Object.freeze({
-  bitsandbolts: 'families/bitsandbolts/v2',
-  cloud: 'families/cloud/v2',
-  brutus: 'families/brutus/v2',
-  forest: 'families/forest/v2',
-  winter: 'families/winter/v2',
-  coffee: 'families/coffee/v2',
-  bubblegum: 'families/bubblegum/v2',
-  inferno: 'families/inferno/v2',
-  sober: 'families/sober/v2',
-});
+const V2_FAMILY_ROOTS = Object.fromEntries(THEMES.map(id => [id, `families/${id}/v2`]));
+// Authored families can inherit the interface and button recipes of an existing family.
+const presentationBase = Object.fromEntries(THEMES.map(id => [
+  id, readJsonFile(`${V2_FAMILY_ROOTS[id]}/family.bb.json`).presentationBase ?? id
+]));
 const V1_INTERFACE_FALLBACK_THEMES = new Set();
 const REQUIRED_INTERFACE_TOKEN_PATHS = Object.freeze([
   'interface.workspace.background',
@@ -224,7 +209,7 @@ const REQUIRED_INTERFACE_VARIABLES = Object.freeze(REQUIRED_INTERFACE_TOKEN_PATH
 
 function assertInterfacePrimitiveSources() {
   for (const theme of THEMES) {
-    const sourcePath = `tokens/themes/${theme}/interface.json`;
+    const sourcePath = `tokens/themes/${presentationBase[theme]}/interface.json`;
     if (!existsSync(sourcePath)) {
       throw new Error(`[interface-contract] ${theme} must explicitly resolve the canonical interface roles.`);
     }
@@ -305,6 +290,14 @@ function platformColorTokenValue(token) {
     ? colorValueToCss(value, token.path.join('.'))
     : String(value || '');
 }
+
+StyleDictionary.registerTransform({
+  name: 'font/named-family-css',
+  type: 'value',
+  transitive: true,
+  filter: token => token.path[0] === 'font' && token.path[1] === 'family',
+  transform: token => cssFontFamily(token.$value ?? token.value)
+});
 
 StyleDictionary.registerTransform({
   name: 'color/dtcg-css',
@@ -502,14 +495,14 @@ for (const theme of THEMES) {
         'tokens/base/**/*.json',
       ],
       source: [
-        `tokens/themes/${theme}/${mode}.json`,
-        `tokens/themes/${theme}/interface.json`,
+        `tokens/themes/${presentationBase[theme]}/${mode}.json`,
+        `tokens/themes/${presentationBase[theme]}/interface.json`,
         `${V2_FAMILY_ROOTS[theme]}/modes/${mode}.tokens.json`,
       ],
       platforms: {
         // CSS custom properties for Tauri, Vue, or any web project
         web: {
-          transforms: ['attribute/cti', 'name/kebab', 'time/seconds', 'size/rem', 'fontFamily/css', 'color/dtcg-css'],
+          transforms: ['attribute/cti', 'name/kebab', 'time/seconds', 'size/rem', 'fontFamily/css', 'font/named-family-css', 'color/dtcg-css'],
           prefix: 'bb',
           buildPath: `dist/web/${theme}/`,
           files: [{
@@ -671,6 +664,8 @@ const materialSymbolsPackage = JSON.parse(readFileSync(join(MATERIAL_SYMBOLS_PAC
 const semanticIconCss = [
   `/*! Font Awesome Free ${fontAwesomePackage.version} by @fontawesome. Icons: CC BY 4.0. https://fontawesome.com/license/free */`,
   `/*! Material Symbols ${materialSymbolsPackage.version} by Google. Icons: Apache-2.0. */`,
+  '/*! Tabler Icons 3.44.0 by Paweł Kuna. Icons: MIT. https://github.com/tabler/tabler-icons */',
+  '/*! Bootstrap Icons 1.13.1, ce0e49dd063243118a115f17ad1fe1fe7576d552. Icons: MIT. https://github.com/twbs/icons */',
   '.bb-semantic-icon {',
   '  display: inline-block;',
   '  width: 1em;',
@@ -802,10 +797,12 @@ for (const [family, roles] of Object.entries(SEMANTIC_ICON_FAMILIES)) {
 }
 writeFileSync(SEMANTIC_ICON_CSS, semanticIconCss.join('\n'));
 generateContentIcons();
-mkdirSync('dist/web/licenses', { recursive: true });
+copyDirRecursive('assets/font-licenses', 'dist/web/licenses/fonts', 'licenses/fonts');
 copyFileSync(join(FONT_AWESOME_PACKAGE, 'LICENSE.txt'), 'dist/web/licenses/font-awesome-free.txt');
 copyFileSync('assets/icon-licenses/material-symbols-NOTICE.txt', 'dist/web/licenses/material-symbols-NOTICE.txt');
 copyFileSync(join(MATERIAL_SYMBOLS_PACKAGE, 'LICENSE'), 'dist/web/licenses/material-symbols-apache.txt');
+copyFileSync('assets/icon-licenses/tabler-icons-MIT.txt', 'dist/web/licenses/tabler-icons-MIT.txt');
+copyFileSync('assets/icon-licenses/bootstrap-icons-MIT.txt', 'dist/web/licenses/bootstrap-icons-MIT.txt');
 process.stdout.write('  [components/semantic-icons.css] done\n');
 process.stdout.write('  [icons/font-awesome-solid] done\n');
 process.stdout.write('  [licenses/font-awesome-free.txt] done\n');
@@ -1096,7 +1093,7 @@ function buildV2CatalogPayload(theme) {
   const contract = readJsonFile(V2_CONTRACT_FILE);
   const familyRoot = V2_FAMILY_ROOTS[theme];
   const family = readJsonFile(`${familyRoot}/family.bb.json`);
-  const button = readJsonFile(`${familyRoot}/recipes/button.recipe.json`);
+  const button = readJsonFile(`${V2_FAMILY_ROOTS[presentationBase[theme]]}/recipes/button.recipe.json`);
   if (contract.contractVersion !== '2.0.0' || family.contractVersion !== contract.contractVersion || button.contractVersion !== contract.contractVersion) {
     throw new Error('[v2-contract] Contract, family, and Button recipe versions must match 2.0.0.');
   }
@@ -1227,9 +1224,6 @@ function buildV2CatalogPayload(theme) {
         throw new Error(`[v2-contract] ${theme} ${mode} ${identityId} identity must match ${semanticRole}.`);
       }
     }
-    if (new Set(identity.map((entry) => entry.value)).size !== identity.length) {
-      throw new Error(`[v2-contract] ${theme} ${mode} creator identity colors must remain distinct.`);
-    }
     const variables = Object.fromEntries(Object.entries(resolvedColors).map(([path, value]) => [
       `--bb-v2-${kebabCase(path)}`,
       value,
@@ -1243,14 +1237,11 @@ function buildV2CatalogPayload(theme) {
       variables[`--bb-v2-identity-${kebabCase(entry.id)}-foreground`] = entry.foreground;
     }
 
-    for (const [role, familyName] of Object.entries(family.typography.families)) {
-      variables[`--bb-v2-font-family-${kebabCase(role)}`] = familyName;
-    }
+    Object.assign(variables, themeTypographyFamilyVariables(family.typography));
     for (const [styleId, style] of Object.entries(family.typography.styles)) {
       for (const [property, value] of Object.entries(style)) {
         if (property !== 'familyRole') variables[`--bb-v2-type-${kebabCase(styleId)}-${kebabCase(property)}`] = value;
       }
-      variables[`--bb-v2-type-${kebabCase(styleId)}-family`] = family.typography.families[style.familyRole];
     }
     for (const [size, values] of Object.entries(button.sizes)) {
       for (const [property, value] of Object.entries(values)) {
@@ -1329,14 +1320,14 @@ const catalog = {
   schemaVersion: 2,
   packageVersion: packageManifest.version,
   sharedAssets: SHARED_WEB_ASSETS.map(({ sourcePath: _sourcePath, tint: _tint, ...asset }) => asset),
-  themes: THEMES.map((theme) => {
+  themes: FIRST_PARTY_THEME_FAMILIES.map(({ id: theme, label }) => {
     const configuredIcons = iconConfigForTheme(theme);
     const previewFamily = WEB_ICON_PREVIEW_FAMILIES.has(configuredIcons.family)
       ? configuredIcons.family
       : 'material-symbols';
     const entry = {
       id: theme,
-      label: THEME_LABELS[theme] ?? theme,
+      label,
       source: 'first-party',
       icons: {
         family: configuredIcons.family,

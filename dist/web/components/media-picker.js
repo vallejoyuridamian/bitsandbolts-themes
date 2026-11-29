@@ -1,3 +1,4 @@
+import { cssFontFamily } from './theme-typography.js';
 import { actionDataAttributes, cardActionButtonMarkup, semanticActionButtonMarkup } from './button.js';
 export { setCardActionFavorite } from './button.js';
 import { semanticIconMarkup } from './semantic-icons.js';
@@ -32,13 +33,6 @@ const MEDIA_ICON_ROLES = Object.freeze({
   image: 'media_image',
   video: 'media_video'
 });
-
-function cssFontFamily(value = '') {
-  const normalized = String(value || '')
-    .trim()
-    .replace(/[\u0000-\u001f\u007f]/g, ' ');
-  return `"${normalized.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
-}
 
 export const mediaPreviewCardPresentations = Object.freeze({
   full: 'full',

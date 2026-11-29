@@ -1,0 +1,208 @@
+{
+  "contractVersion": "2.0.0",
+  "familyId": "neuro",
+  "displayName": "Neuro",
+  "themeVersion": "1.0.0",
+  "allowedResolutions": [
+    {
+      "mode": "light",
+      "density": "standard"
+    },
+    {
+      "mode": "dark",
+      "density": "standard"
+    }
+  ],
+  "identity": [
+    {
+      "id": "primary",
+      "label": "Primary",
+      "token": "color.interaction.action",
+      "foregroundToken": "color.interaction.onAction"
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary",
+      "token": "color.interaction.selected",
+      "foregroundToken": "color.interaction.onSelected"
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "token": "palette.identityAccent",
+      "foregroundToken": "palette.identityAccentForeground"
+    },
+    {
+      "id": "neutral",
+      "label": "Neutral",
+      "token": "color.surface.surface",
+      "foregroundToken": "color.content.primary"
+    }
+  ],
+  "artDirection": {
+    "label": "",
+    "summary": "",
+    "traits": {}
+  },
+  "typography": {
+    "specimens": [
+      {
+        "familyRole": "signature",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "id": "displayLarge",
+        "label": "Signature",
+        "letterSpacing": "0.025em",
+        "lineHeight": "1.08",
+        "sample": "SYSTEMS, BUILT TO SHIP."
+      },
+      {
+        "familyRole": "interface",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "id": "body",
+        "label": "Interface",
+        "letterSpacing": "0em",
+        "lineHeight": "1.5",
+        "sample": "Clear controls. Precise feedback. No visual drift."
+      },
+      {
+        "familyRole": "technical",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "id": "terminal",
+        "label": "Technical",
+        "letterSpacing": "0.02em",
+        "lineHeight": "1.45",
+        "sample": "BUILD 02 / CONTRACT VALID / 0123"
+      }
+    ],
+    "styles": {
+      "body": {
+        "familyRole": "interface",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "letterSpacing": "0em",
+        "lineHeight": "1.5"
+      },
+      "bodyCompact": {
+        "familyRole": "interface",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "letterSpacing": "0em",
+        "lineHeight": "1.4"
+      },
+      "caption": {
+        "familyRole": "interface",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "letterSpacing": "0.02em",
+        "lineHeight": "1.35"
+      },
+      "codeBlock": {
+        "familyRole": "technical",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "letterSpacing": "0em",
+        "lineHeight": "1.55"
+      },
+      "codeInline": {
+        "familyRole": "technical",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "letterSpacing": "0em",
+        "lineHeight": "1.4"
+      },
+      "display": {
+        "familyRole": "signature",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "letterSpacing": "0.025em",
+        "lineHeight": "1.08"
+      },
+      "displayLarge": {
+        "familyRole": "signature",
+        "fontSize": "44px",
+        "fontWeight": "700",
+        "letterSpacing": "0.025em",
+        "lineHeight": "1.02"
+      },
+      "editorialBody": {
+        "familyRole": "interface",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "letterSpacing": "0em",
+        "lineHeight": "1.65"
+      },
+      "editorialHeading": {
+        "familyRole": "signature",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "letterSpacing": "0.015em",
+        "lineHeight": "1.2"
+      },
+      "headline": {
+        "familyRole": "interface",
+        "fontSize": "28px",
+        "fontWeight": "700",
+        "letterSpacing": "-0.015em",
+        "lineHeight": "1.15"
+      },
+      "label": {
+        "familyRole": "interface",
+        "fontSize": "13px",
+        "fontWeight": "600",
+        "letterSpacing": "0.035em",
+        "lineHeight": "1.25"
+      },
+      "metric": {
+        "familyRole": "technical",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "letterSpacing": "-0.02em",
+        "lineHeight": "1.1"
+      },
+      "terminal": {
+        "familyRole": "technical",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "letterSpacing": "0.02em",
+        "lineHeight": "1.45"
+      },
+      "title": {
+        "familyRole": "interface",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "letterSpacing": "-0.01em",
+        "lineHeight": "1.25"
+      }
+    },
+    "variants": {
+      "signature": {
+        "bold": true,
+        "italic": false,
+        "underline": false
+      },
+      "interface": {
+        "bold": false,
+        "italic": false,
+        "underline": false
+      },
+      "technical": {
+        "bold": false,
+        "italic": false,
+        "underline": false
+      }
+    },
+    "families": {
+      "signature": "Exo 2",
+      "interface": "Outfit",
+      "technical": "Exo 2"
+    },
+    "assignedRoles": [
+      "signature",
+      "interface"
+    ]
+  },
+  "presentationBase": "cloud"
+}

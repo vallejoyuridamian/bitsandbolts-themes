@@ -32,6 +32,7 @@ import {
   semanticIconMarkup
 } from './semantic-icons.js';
 import {
+  cssFontFamily,
   normalizeThemeTypographyVariants,
   themeTypographyRole,
   themeTypographyVariantPresentation,
@@ -597,7 +598,7 @@ function editableFontSpecimenMarkup(specimen, assignment) {
       aria-label="Replace ${escapeHtml(specimen.label)} font, currently ${escapeHtml(familyName)}"
       title="Replace ${escapeHtml(specimen.label.toLowerCase())} font"
       data-theme-project-font-add="${escapeHtml(role)}"
-      style="--bb-theme-v2-specimen-family: ${escapeHtml(fontFamily)}"
+      style="--bb-theme-v2-specimen-family: ${escapeHtml(cssFontFamily(fontFamily))}"
     >${escapeHtml(familyName)}</button>
   `;
 }
@@ -1404,7 +1405,7 @@ export function themeDetailTitlePresentation(theme = {}) {
 
 function themeDetailTitleProperties(title) {
   return {
-    '--bb-theme-detail-title-font-family': title?.fontFamily,
+    '--bb-theme-detail-title-font-family': title && cssFontFamily(title.fontFamily),
     '--bb-theme-detail-title-font-style': title?.fontStyle,
     '--bb-theme-detail-title-font-weight': title?.fontWeight,
     '--bb-theme-detail-title-text-decoration': title?.textDecoration
@@ -1634,7 +1635,7 @@ export function applyThemeGalleryVariables(host, catalog, selection = {}) {
           theme.v2.typography.specimens
         );
         const variant = themeTypographyVariantPresentation(variants[role]);
-        sample.style.setProperty('--bb-theme-v2-specimen-family', theme.v2.typography.families[specimen.familyRole]);
+        sample.style.setProperty('--bb-theme-v2-specimen-family', cssFontFamily(theme.v2.typography.families[specimen.familyRole]));
         sample.style.setProperty('--bb-theme-v2-specimen-size', specimen.fontSize);
         sample.style.setProperty('--bb-theme-v2-specimen-weight', variant.fontWeight);
         sample.style.setProperty('--bb-theme-v2-specimen-style', variant.fontStyle);

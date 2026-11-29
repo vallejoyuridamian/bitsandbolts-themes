@@ -1,5 +1,9 @@
 # Bits and Bolts Themes - Changelog
 
+## 2026-11-29 Neuro and Social preview assets
+
+Added the first-party Neuro family, its licensed fonts, and the licensed Social action icons. The generated web, showcase, Android and React Native outputs accompany their sources. Studio’s acquisition plan records the accepted local Neuro font and Carousel checkpoint.
+
 ## 2026-11-28 Shared media-set and editor recipes
 
 Added the responsive media-set selector and pending reveal, unfilled segmented control variant, selected Theme card outline and shared swatch help. Disabled and pending buttons preserve their variant typography. Generated web and showcase artifacts match source.

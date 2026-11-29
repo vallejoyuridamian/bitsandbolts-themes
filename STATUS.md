@@ -1,5 +1,9 @@
 # Bits and Bolts Themes: Status
 
+The Neuro first-party family was generated locally. Damián accepted Neuro in Studio. The Studio acquisition plan records the shared named-font CSS correction and its Chrome evidence.
+
+The local Studio Social preview uses MIT-licensed Tabler graphics for verification and several engagement roles, and Bootstrap Icons for repost and bookmark. It uses the shared scrollbar visibility opt-out. Source SVGs and licenses are verified. Damián accepted the local Studio Carousel checkpoint. Studio's acquisition plan owns the rest of the Social route.
+
 The local Studio checkpoint consumes the shared media-set picker, button typography, segmented scope, selected Theme outline and swatch help. Source and generated outputs match. Studio’s acquisition plan owns post-migration appearance and publication gates.
 
 Shared media-card skeletons, attention pulse and pending text-action feedback have matching generated web and showcase outputs. The owner regenerated Themes and accepted ordinary local Studio Vault and Delete behavior. Local chat-link and new-category acceptance remain parked. Control: ../appscreen-studio/docs/CLUNA_MCP_COMPOSITION_PLAN.md.

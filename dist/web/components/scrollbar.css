@@ -55,8 +55,8 @@
 }
 
 :where(.bb-scrollbar__host) { position: relative; }
-.bb-scrollbar__target { scrollbar-width: none !important; }
-.bb-scrollbar__target::-webkit-scrollbar { display: none; width: 0; height: 0; }
+:is(.bb-scrollbar__target, .bb-scrollbar--hidden) { scrollbar-width: none !important; }
+:is(.bb-scrollbar__target, .bb-scrollbar--hidden)::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .bb-scrollbar__track {
   position: absolute;
   z-index: 120;

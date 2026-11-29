@@ -57,10 +57,11 @@ export function floatingWindowPanelMarkup({
   preferredColumns = 0,
   fillHeight = false,
   id = 'bbFloatingPanel',
+  showBack = false,
   size = 'default',
   title = 'Window'
 } = {}) {
-  const heading = floatingWindowHeadingMarkup({ description, id, title });
+  const heading = floatingWindowHeadingMarkup({ description, id, title, showBack });
   const sizeAttribute = size === 'content' ? ' data-floating-window-size="content"' : '';
   const gridAttribute = preferredColumns > 0 ? ` data-floating-window-preferred-columns="${Math.floor(preferredColumns)}"` : '';
   const heightAttribute = fillHeight ? ' data-floating-window-fill-height="true"' : '';
@@ -96,6 +97,12 @@ export function applyFloatingWindowFieldRowErrorRecipe(node, { id = '' } = {}) {
   return true;
 }
 
+function secondaryActionMarkup(label, attribute, tabIndex, danger = false) {
+  if (!label) return '';
+  const dangerClass = danger ? ' bb-workspace-control-button--danger' : '';
+  return `<button class="bb-workspace-control-button${dangerClass}" type="button" ${attribute}${tabIndex}>${escapeHtml(label)}</button>`;
+}
+
 export function floatingWindowFormMarkup({
   backLabel = 'Back',
   cancelDanger = false,
@@ -105,6 +112,7 @@ export function floatingWindowFormMarkup({
   description = '',
   fieldsMarkup = '',
   id = 'bbFloatingForm',
+  secondaryLabel = '',
   showBack = false,
   specimen = false,
   title = 'Complete form'
@@ -114,7 +122,8 @@ export function floatingWindowFormMarkup({
   const tabIndex = specimen ? ' tabindex="-1"' : '';
   const cancelClass = cancelDanger ? ' bb-workspace-control-button--danger' : '';
   const confirmClass = confirmDanger ? ' bb-workspace-control-button--danger' : '';
-  return `<form class="bb-floating-window-content bb-floating-form" data-floating-window-size="content" data-bb-floating-form aria-labelledby="${heading.titleId}"${heading.describedBy}>${heading.headingMarkup}${heading.descriptionMarkup}<div class="bb-floating-window-content__body bb-floating-form__fields" data-bb-floating-form-fields>${fieldsMarkup}</div><div class="bb-floating-form__error" data-bb-floating-form-error role="alert" hidden></div><div class="bb-floating-window-content__actions" role="group" aria-label="Form actions"><button class="bb-workspace-control-button${cancelClass}" type="button" data-bb-floating-form-cancel${tabIndex}>${escapeHtml(cancelLabel)}</button><button class="bb-workspace-control-button${confirmClass}" type="${specimen ? 'button' : 'submit'}" data-bb-floating-form-submit${tabIndex}>${escapeHtml(confirmLabel)}</button></div></form>`;
+  const secondary = secondaryActionMarkup(secondaryLabel, 'data-bb-floating-form-secondary', tabIndex);
+  return `<form class="bb-floating-window-content bb-floating-form" data-floating-window-size="content" data-bb-floating-form aria-labelledby="${heading.titleId}"${heading.describedBy}>${heading.headingMarkup}${heading.descriptionMarkup}<div class="bb-floating-window-content__body bb-floating-form__fields" data-bb-floating-form-fields>${fieldsMarkup}</div><div class="bb-floating-form__error" data-bb-floating-form-error role="alert" hidden></div><div class="bb-floating-window-content__actions" role="group" aria-label="Form actions"><button class="bb-workspace-control-button${cancelClass}" type="button" data-bb-floating-form-cancel${tabIndex}>${escapeHtml(cancelLabel)}</button>${secondary}<button class="bb-workspace-control-button${confirmClass}" type="${specimen ? 'button' : 'submit'}" data-bb-floating-form-submit${tabIndex}>${escapeHtml(confirmLabel)}</button></div></form>`;
 }
 
 export function floatingWindowConfirmationMarkup({
@@ -136,12 +145,9 @@ export function floatingWindowConfirmationMarkup({
   const heading = floatingWindowHeadingMarkup({ description, id, title, backLabel,
     backAttribute: 'data-bb-confirm-back', showBack, specimen });
   const danger = confirmDanger ? ' bb-workspace-control-button--danger' : '';
-  const secondaryDangerClass = secondaryDanger ? ' bb-workspace-control-button--danger' : '';
   const tabIndex = specimen ? ' tabindex="-1"' : '';
   const confirmType = specimen ? 'button' : 'submit';
-  const secondaryMarkup = secondaryLabel
-    ? `<button class="bb-workspace-control-button${secondaryDangerClass}" type="button" data-bb-confirm-secondary${tabIndex}>${escapeHtml(secondaryLabel)}</button>`
-    : '';
+  const secondaryMarkup = secondaryActionMarkup(secondaryLabel, 'data-bb-confirm-secondary', tabIndex, secondaryDanger);
   const headingMarkup = heading.headingMarkup
     .replace('bb-floating-window-content__head', 'bb-floating-window-content__head bb-floating-confirm__head')
     .replace('bb-floating-window-content__title', 'bb-floating-window-content__title bb-floating-confirm__title');

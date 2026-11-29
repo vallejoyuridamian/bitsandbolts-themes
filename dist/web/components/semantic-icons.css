@@ -1,5 +1,7 @@
 /*! Font Awesome Free 7.3.1 by @fontawesome. Icons: CC BY 4.0. https://fontawesome.com/license/free */
 /*! Material Symbols 0.47.1 by Google. Icons: Apache-2.0. */
+/*! Tabler Icons 3.44.0 by Paweł Kuna. Icons: MIT. https://github.com/tabler/tabler-icons */
+/*! Bootstrap Icons 1.13.1, ce0e49dd063243118a115f17ad1fe1fe7576d552. Icons: MIT. https://github.com/twbs/icons */
 .bb-semantic-icon {
   display: inline-block;
   width: 1em;
@@ -38,6 +40,34 @@
 
 .bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="share"] {
   --bb-semantic-icon-source: url("../icons/font-awesome-solid/share-nodes.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="like"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/like.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="comment"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/comment.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="repost"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/retweet.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="send"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/send.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="bookmark"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/bookmark.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="verified"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/circle-check.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="more_horiz"] {
+  --bb-semantic-icon-source: url("../icons/font-awesome-solid/ellipsis.svg");
 }
 
 .bb-semantic-icon[data-bb-icon-family="font-awesome-solid"][data-bb-icon-role="logout"] {
@@ -448,6 +478,34 @@
   --bb-semantic-icon-source: url("../icons/font-awesome-solid/mountain.svg");
 }
 
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="like"] {
+  --bb-semantic-icon-source: url("../icons/tabler-heart.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="comment"] {
+  --bb-semantic-icon-source: url("../icons/tabler-message-circle.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="repost"] {
+  --bb-semantic-icon-source: url("../icons/bootstrap-arrow-repeat.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="send"] {
+  --bb-semantic-icon-source: url("../icons/tabler-send.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="bookmark"] {
+  --bb-semantic-icon-source: url("../icons/bootstrap-bookmark.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="verified"] {
+  --bb-semantic-icon-source: url("../icons/tabler-rosette-discount-check-filled.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="more_horiz"] {
+  --bb-semantic-icon-source: url("../icons/tabler-dots.svg");
+}
+
 .bb-semantic-icon[data-bb-icon-family="bitsandbolts-theme"][data-bb-icon-role="brewer_v60"] {
   --bb-semantic-icon-source: url("../icons/brewer-v60.svg");
 }
@@ -494,6 +552,34 @@
 
 .bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="share"] {
   --bb-semantic-icon-source: url("../icons/material-symbols-outlined-share.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="like"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-like.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="comment"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-comment.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="repost"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-repost.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="send"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-send.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="bookmark"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-bookmark.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="verified"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-verified.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="more_horiz"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-outlined-more-horiz.svg");
 }
 
 .bb-semantic-icon[data-bb-icon-family="material-symbols-outlined"][data-bb-icon-role="logout"] {
@@ -794,6 +880,34 @@
 
 .bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="share"] {
   --bb-semantic-icon-source: url("../icons/material-symbols-filled-share.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="like"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-like.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="comment"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-comment.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="repost"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-repost.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="send"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-send.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="bookmark"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-bookmark.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="verified"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-verified.svg");
+}
+
+.bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="more_horiz"] {
+  --bb-semantic-icon-source: url("../icons/material-symbols-filled-more-horiz.svg");
 }
 
 .bb-semantic-icon[data-bb-icon-family="material-symbols-filled"][data-bb-icon-role="logout"] {
