@@ -1,5 +1,7 @@
 # Bits and Bolts Themes: Status
 
+Studio's accepted local MCP onboarding uses the shared display-only Theme summary card. Theme detail title layout and selectable palette hex values are in the matching source, web and showcase components. The Studio acquisition plan owns hosted delivery and the separate login-form review.
+
 The Neuro first-party family was generated locally. Damián accepted Neuro in Studio. The Studio acquisition plan records the shared named-font CSS correction and its Chrome evidence.
 
 The local Studio Social preview uses MIT-licensed Tabler graphics for verification and several engagement roles, and Bootstrap Icons for repost and bookmark. It uses the shared scrollbar visibility opt-out. Source SVGs and licenses are verified. Damián accepted the local Studio Carousel checkpoint. Studio's acquisition plan owns the rest of the Social route.

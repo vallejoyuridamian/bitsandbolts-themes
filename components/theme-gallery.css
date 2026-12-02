@@ -162,10 +162,19 @@
   text-align: left;
 }
 
-.bb-theme-summary-card:hover {
+.bb-theme-summary-card:not([data-theme-summary-preview]):hover {
   border-color: var(--bb-v2-color-border-strong);
   box-shadow: var(--bb-v2-button-depth-hover);
   transform: translateY(-2px);
+}
+
+.bb-theme-summary-card[data-theme-summary-preview],
+.bb-theme-summary-card[data-theme-summary-preview] > .bb-theme-summary-card__open {
+  cursor: default;
+}
+
+.bb-theme-summary-card[data-theme-summary-preview] .bb-theme-summary-card__header {
+  padding-inline-end: var(--bb-spacing-4);
 }
 
 .bb-theme-summary-card__open:focus-visible:where(:root:not([data-bb-focus-origin="pointer"]) *) {
@@ -1467,6 +1476,11 @@ article.bb-workspace-specimen__preview--secondary {
   font-family: var(--bb-v2-font-family-technical);
   font-size: 10px;
   white-space: nowrap;
+}
+
+[data-bb-theme-color-hex] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .bb-theme-v2-identity__value.bb-skeleton,

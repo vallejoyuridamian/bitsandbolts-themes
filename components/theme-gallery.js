@@ -382,25 +382,23 @@ function themeTypographyVariantStyleAttribute(typography = {}) {
     .join('; ');
 }
 
-function themeSummaryCardMarkup(theme, mode) {
+export function themeSummaryCardMarkup(theme, mode, { interactive = true } = {}) {
   if (theme.pending) return themeGalleryLoadingCardMarkup();
   if (theme.unavailable) return '<article class="bb-theme-summary-card"><div class="bb-theme-summary-card__open"><span role="status">Theme preview unavailable</span></div></article>';
   if (!theme.v2) return '';
   const nextMode = nextThemeMode(mode);
   const artDirectionLabel = String(theme.v2.artDirection.label || '').trim();
+  const bodyTag = interactive ? 'button' : 'div';
+  const bodyAction = interactive ? ` type="button" data-theme-gallery-open="${escapeHtml(theme.id)}" aria-label="Open ${escapeHtml(theme.label)} theme"` : '';
   return `
     <article
       class="bb-theme-summary-card"
       data-theme-preview-id="${escapeHtml(theme.id)}"
       data-theme-preview-mode="${escapeHtml(mode)}"
+      ${interactive ? '' : 'data-theme-summary-preview'}
       style="${escapeHtml(themeTypographyVariantStyleAttribute(theme.v2.typography))}"
     >
-      <button
-        class="bb-theme-summary-card__open"
-        type="button"
-        data-theme-gallery-open="${escapeHtml(theme.id)}"
-        aria-label="Open ${escapeHtml(theme.label)} theme"
-      >
+      <${bodyTag} class="bb-theme-summary-card__open"${bodyAction}>
         <span class="bb-theme-summary-card__header">
           <span>
             ${artDirectionLabel ? `<small>${escapeHtml(artDirectionLabel)}</small>` : ''}
@@ -420,15 +418,15 @@ function themeSummaryCardMarkup(theme, mode) {
         <span class="bb-theme-summary-card__identities" aria-hidden="true">
           ${themeSummaryIdentityMarkup(theme.v2.modes[mode])}
         </span>
-      </button>
-      ${themeModeToggleMarkup({
+      </${bodyTag}>
+      ${interactive ? themeModeToggleMarkup({
         attributes: { 'data-theme-gallery-card-mode': theme.id },
         className: 'bb-theme-summary-card__mode-toggle',
         currentMode: mode,
         iconClass: 'bb-theme-summary-card__mode-icon',
         label: `Switch ${theme.label} card to ${nextMode} preview`,
         title: `Switch to ${nextMode} preview`
-      })}
+      }) : ''}
     </article>
   `;
 }
@@ -538,11 +536,11 @@ function v2IdentityMarkup(mode, { editable = false, identityColorOverrides = [] 
         ${sample}
         <div class="bb-theme-v2-identity__row">
           <span class="bb-theme-v2-identity__label">${escapeHtml(entry.label)}</span>
-          <span class="bb-theme-v2-identity__value${pending ? ' bb-skeleton' : ''}"${hasOverride || pending ? '' : ' hidden'}>${pending ? '' : escapeHtml(entry.value)}</span>
+          <span class="bb-theme-v2-identity__value${pending ? ' bb-skeleton' : ''}" data-bb-theme-color-hex${hasOverride || pending ? '' : ' hidden'}>${pending ? '' : escapeHtml(entry.value)}</span>
         </div>
         <div class="bb-theme-v2-identity__row bb-theme-v2-identity__foreground-row${hasOverride || pending ? '' : ' is-empty'}">
           <span class="bb-theme-v2-identity__foreground-label">Foreground</span>
-          <span class="bb-theme-v2-identity__foreground-value${pending ? ' bb-skeleton' : ''}">${pending ? '' : escapeHtml(entry.foreground)}</span>
+          <span class="bb-theme-v2-identity__foreground-value${pending ? ' bb-skeleton' : ''}" data-bb-theme-color-hex>${pending ? '' : escapeHtml(entry.foreground)}</span>
         </div>
       </div>
     `;

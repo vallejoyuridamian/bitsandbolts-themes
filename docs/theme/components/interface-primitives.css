@@ -979,24 +979,24 @@ input.bb-workspace-control-input.bb-workspace-control-input[type="number"]:focus
 }
 
 .bb-theme-detail-toolbar__title {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   overflow: visible;
   line-height: 1.2;
 }
 
-.bb-theme-detail-toolbar__title > [data-control-bar-status-label] {
-  display: block;
+.bb-theme-detail-toolbar__title > [data-control-bar-value] {
+  min-width: 0;
   overflow: hidden;
   text-decoration: var(--bb-theme-detail-title-text-decoration, none);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bb-theme-detail-toolbar__title > [data-control-bar-action="renameTheme"] {
-  position: absolute;
-  left: calc(100% + 6px);
-  top: 50%;
-  transform: translateY(-50%);
+.bb-theme-detail-toolbar__title > [data-control-bar-action] {
+  flex: none;
 }
 
 .bb-theme-detail-toolbar > .bb-workspace-control-bar__actions,

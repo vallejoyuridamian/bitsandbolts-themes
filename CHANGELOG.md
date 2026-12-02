@@ -1,5 +1,9 @@
 # Bits and Bolts Themes - Changelog
 
+## 2026-12-02 Studio Theme preview
+
+The shared gallery card supports a display-only preview for the Guest MCP demo. The detail toolbar keeps the rename action beside the truncated title, and palette hex values support text selection. The three changed source components match the generated web and showcase copies.
+
 ## 2026-11-29 Neuro and Social preview assets
 
 Added the first-party Neuro family, its licensed fonts, and the licensed Social action icons. The generated web, showcase, Android and React Native outputs accompany their sources. Studio’s acquisition plan records the accepted local Neuro font and Carousel checkpoint.
