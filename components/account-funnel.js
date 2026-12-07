@@ -63,11 +63,16 @@ function externalLinksMarkup(links = [], content = []) {
     : '';
 }
 
-function footerMarkup({ cancelLabel = 'Keep editing', primaryLabel = 'Continue', primaryDanger = false } = {}) {
+function actionAttributes(nativePost, role, type) {
+  if (!nativePost) return `type="${type}"`;
+  return `type="submit" name="${escapeHtml(nativePost.name)}" value="${escapeHtml(nativePost[role])}"`;
+}
+
+function footerMarkup({ cancelLabel = 'Keep editing', primaryLabel = 'Continue', primaryDanger = false, nativePost } = {}) {
   const primary = primaryLabel
-    ? `<button class="bb-workspace-control-button${primaryDanger ? ' bb-workspace-control-button--danger' : ''}" type="submit" data-account-funnel-submit>${escapeHtml(primaryLabel)}</button>`
+    ? `<button class="bb-workspace-control-button${primaryDanger ? ' bb-workspace-control-button--danger' : ''}" ${actionAttributes(nativePost, 'primary', 'submit')} data-account-funnel-submit><span class="bb-workspace-control-label">${escapeHtml(primaryLabel)}</span></button>`
     : '';
-  return `<div class="bb-floating-window-content__actions bb-account-funnel__actions" role="group" aria-label="Account actions"><button class="bb-workspace-control-button" type="button" data-account-funnel-cancel>${escapeHtml(cancelLabel)}</button>${primary}</div>`;
+  return `<div class="bb-floating-window-content__actions bb-account-funnel__actions" role="group" aria-label="Account actions"><button class="bb-workspace-control-button" ${actionAttributes(nativePost, 'cancel', 'button')} data-account-funnel-cancel><span class="bb-workspace-control-label">${escapeHtml(cancelLabel)}</span></button>${primary}</div>`;
 }
 
 export function accountCheckboxMarkup({ id, label, name, validation = false, value, checked = false }) {
@@ -106,6 +111,7 @@ export function accountFunnelAccessMarkup({
   fields = [],
   googleLabel = '',
   googleLogoSrc = '',
+  nativePost,
   id = 'bbAccountFunnel',
   primaryLabel = 'Continue',
   primaryDanger = false,
@@ -118,7 +124,7 @@ export function accountFunnelAccessMarkup({
 } = {}) {
   const heading = headingMarkup({ backLabel, description, id, showBack, title, titleMark });
   const google = googleLabel && googleLogoSrc
-    ? `<button class="bb-google-btn" type="button" data-account-funnel-google><img class="bb-google-btn__icon" src="${escapeHtml(googleLogoSrc)}" alt=""><span class="bb-google-btn__label">${escapeHtml(googleLabel)}</span></button>${fields.length ? '<div class="bb-divider"><span>or</span></div>' : ''}`
+    ? `<button class="bb-google-btn" ${actionAttributes(nativePost, 'google', 'button')} data-account-funnel-google><img class="bb-google-btn__icon" src="${escapeHtml(googleLogoSrc)}" alt=""><span class="bb-google-btn__label">${escapeHtml(googleLabel)}</span></button>${fields.length ? '<div class="bb-divider"><span>or</span></div>' : ''}`
     : '';
   const fieldsMarkup = fields.length
     ? `<div class="bb-form-fields">${fields.map(fieldMarkup).join('')}</div>`
@@ -133,7 +139,12 @@ export function accountFunnelAccessMarkup({
     ? `<p class="bb-account-funnel__switch"><span>${escapeHtml(creationPrompt)} </span><button class="bb-link bb-account-funnel__switch-action" type="button" data-account-funnel-create><strong>${escapeHtml(creationActionLabel)}</strong></button><span>.</span></p>`
     : '';
   const linksMarkup = externalLinksMarkup(externalLinks, externalLinkContent);
-  return `<form class="bb-floating-window-content bb-account-funnel" data-floating-window-size="content" data-bb-account-funnel data-account-funnel-step="${escapeHtml(step)}" aria-labelledby="${heading.titleId}"${heading.describedBy} novalidate>${heading.headingMarkup}${heading.descriptionMarkup}<div class="bb-floating-window-content__body bb-account-funnel__body">${choices}${google}${fieldsMarkup}${recovery}${remember}${consent}${switchMarkup}${linksMarkup}</div><p class="bb-floating-form__error bb-account-funnel__error" role="alert" data-account-funnel-error hidden></p>${footerMarkup({ cancelLabel, primaryLabel, primaryDanger })}${permissionReviewMarkup(permissionReview)}</form>`;
+  const postAttributes = nativePost ? ` method="post" action="${escapeHtml(nativePost.action)}"` : '';
+  // The first submitter is the password action for implicit keyboard submission.
+  const postFields = nativePost ? `<button ${actionAttributes(nativePost, 'primary', 'submit')} hidden></button>` +
+    Object.entries(nativePost.fields).map(([name, value]) =>
+      `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`).join('') : '';
+  return `<form${postAttributes} class="bb-floating-window-content bb-account-funnel" data-floating-window-size="content" data-bb-account-funnel data-account-funnel-step="${escapeHtml(step)}" aria-labelledby="${heading.titleId}"${heading.describedBy} novalidate>${postFields}${heading.headingMarkup}${heading.descriptionMarkup}<div class="bb-floating-window-content__body bb-account-funnel__body">${choices}${google}${fieldsMarkup}${recovery}${remember}${consent}${switchMarkup}${linksMarkup}</div><p class="bb-floating-form__error bb-account-funnel__error" role="alert" data-account-funnel-error hidden></p>${footerMarkup({ cancelLabel, primaryLabel, primaryDanger, nativePost })}${permissionReviewMarkup(permissionReview)}</form>`;
 }
 
 export function accountFunnelPlanMarkup({

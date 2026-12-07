@@ -5,3 +5,18 @@ html[data-bb-theme-readiness="pending"] {
 html[data-bb-theme-readiness="pending"] body {
   visibility: hidden;
 }
+
+/* A late face must not replace a page already presented in system typography. */
+html[data-bb-theme-readiness="fallback"] {
+  --bb-font-family-interface: system-ui;
+  --bb-font-family-signature: system-ui;
+  --bb-font-family-technical: monospace;
+  --bb-font-family-display: system-ui;
+  --bb-font-family-body: system-ui;
+  --bb-font-family-mono: monospace;
+  --bb-font-family-terminal: monospace;
+  --bb-v2-font-family-interface: system-ui;
+  --bb-v2-font-family-signature: system-ui;
+  --bb-v2-font-family-technical: monospace;
+  --bb-marketing-chrome-meta-font: system-ui;
+}

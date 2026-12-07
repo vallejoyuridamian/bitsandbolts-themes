@@ -102,3 +102,17 @@ test('initial presentation stays pending until theme styles and fonts are ready'
   assert.equal(fontLoadCount, 12);
   assert.equal(documentElement.dataset.bbThemeReadiness, 'ready');
 });
+
+test('a failed font load settles the page on a stable fallback', async () => {
+  const root = {
+    documentElement: { dataset: { bbPageThemeFamily: 'bitsandbolts', theme: 'dark', bbThemeReadiness: 'pending' } },
+    readyState: 'complete',
+    querySelectorAll: selector => selector.includes('typography') ? [] :
+      [{ sheet: themeSheet(themeValues), dataset: { bbPageThemeMode: 'dark', bbPageThemeFamily: 'bitsandbolts' } }],
+    fonts: { load: async () => [] }
+  };
+  assert.equal(await installThemeReadiness(root), false);
+  root.fonts.load = async () => [{}];
+  assert.equal(await installThemeReadiness(root), false);
+  assert.equal(root.documentElement.dataset.bbThemeReadiness, 'fallback');
+});

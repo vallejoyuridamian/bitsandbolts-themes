@@ -64,14 +64,54 @@ export function clearValidationErrors(form) {
   form?.querySelectorAll?.('[data-account-funnel-field] input').forEach(clearFieldError);
   clearConsentError(form); showError(form);
 }
-export function setPending(form, pending, pendingLabel = 'Continuing') {
+const pendingForms = new WeakMap();
+
+export function setPending(form, pending, pendingLabel = 'Continuing', action = form?.querySelector?.('[data-account-funnel-submit]')) {
   if (!form) return;
-  form.setAttribute?.('aria-busy', String(Boolean(pending)));
-  form.querySelectorAll?.('button, input').forEach(control => { control.disabled = Boolean(pending); });
-  const submit = form.querySelector?.('[data-account-funnel-submit]');
-  if (!submit) return;
-  submit.dataset.accountFunnelLabel ||= submit.textContent;
-  submit.textContent = pending ? pendingLabel : submit.dataset.accountFunnelLabel;
+  const previous = pendingForms.get(form);
+  if (pending && !previous) {
+    const controls = [...form.querySelectorAll('button, input')].filter(control => !control.disabled);
+    const label = action?.querySelector?.('.bb-workspace-control-label') ?? action;
+    pendingForms.set(form, { controls, action, label, text: pendingLabel ? label?.textContent : null });
+    form.setAttribute('aria-busy', 'true');
+    action?.setAttribute('aria-busy', 'true');
+    controls.forEach(control => { control.disabled = true; });
+    if (pendingLabel && label) label.textContent = pendingLabel;
+  } else if (!pending && previous) {
+    form.setAttribute('aria-busy', 'false');
+    previous.action?.removeAttribute('aria-busy');
+    previous.controls.forEach(control => { control.disabled = false; });
+    if (previous.text != null && previous.label) previous.label.textContent = previous.text;
+    pendingForms.delete(form);
+  }
+}
+
+export function bindNativeAccountSubmission(bindEvent, form) {
+  const events = createComponentEvents(bindEvent);
+  let submission;
+  events.bind(form, 'submit', event => {
+    if (submission) { event.preventDefault(); return; }
+    if (event.defaultPrevented) return;
+    const primary = form.querySelector('[data-account-funnel-submit]');
+    const submitter = event.submitter ?? primary;
+    submission = { submitter, action: submitter.hidden ? primary : submitter };
+    // A later listener can cancel the native navigation before formdata.
+    queueMicrotask(() => { if (event.defaultPrevented) submission = undefined; });
+  });
+  events.bind(form, 'formdata', event => {
+    if (!submission || pendingForms.has(form)) return;
+    const { submitter, action } = submission;
+    if (submitter.name && !event.formData.has(submitter.name)) event.formData.append(submitter.name, submitter.value);
+    // Successful controls are now serialized. Disabling them earlier loses the
+    // credentials, permissions and submitter in a native form POST.
+    setPending(form, true, null, action);
+  });
+  events.bind(form.ownerDocument.defaultView, 'pageshow', event => {
+    if (!event.persisted) return;
+    submission = undefined;
+    setPending(form, false);
+  });
+  return () => { events.destroy(); setPending(form, false); };
 }
 export function bindAccountFieldErrors(bindEvent, form) {
   const events = createComponentEvents(bindEvent);

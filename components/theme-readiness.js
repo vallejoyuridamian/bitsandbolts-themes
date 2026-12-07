@@ -116,14 +116,23 @@ export function installThemeReadiness(root = globalThis.document) {
   const installed = installedDocuments.get(root);
   if (installed) return installed;
 
-  const ready = (async () => {
+  let timer;
+  const fontsReady = async () => {
     await documentLoadComplete(root);
     const themeLinks = currentThemeLinks(root);
-    if (![...typographyLinks(root), ...themeLinks].every((link) => Boolean(link.sheet))) return false;
-    if (!(await waitForThemeFonts(themeLinks, root))) return false;
-    root.documentElement.dataset.bbThemeReadiness = 'ready';
-    return true;
-  })();
+    if (!themeLinks.length || ![...typographyLinks(root), ...themeLinks].every(link => Boolean(link.sheet))) return false;
+    return waitForThemeFonts(themeLinks, root);
+  };
+  const ready = Promise.race([
+    fontsReady(),
+    new Promise(resolve => { timer = setTimeout(() => resolve(false), 5000); })
+  ]).then(loaded => {
+    if (root.documentElement.dataset.bbThemeReadiness === 'pending') {
+      root.documentElement.dataset.bbThemeReadiness = loaded ? 'ready' : 'fallback';
+      if (!loaded) root.defaultView?.console?.warn('Theme fonts unavailable. Using system typography for this page.');
+    }
+    return loaded;
+  }).finally(() => clearTimeout(timer));
   installedDocuments.set(root, ready);
   return ready;
 }

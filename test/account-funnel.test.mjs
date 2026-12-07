@@ -28,7 +28,7 @@ test('account deletion uses the Themes window recipe with the linked reauthentic
   assert.match(markup, /Delete account with Google/);
   assert.match(markup, />Password<\/label>/);
   assert.match(markup, /bb-workspace-control-button--danger/);
-  assert.match(markup, />Delete account<\/button>/);
+  assert.match(markup, /class="bb-workspace-control-label">Delete account<\/span><\/button>/);
   assert.doesNotMatch(markup, /<dialog|bb-dialog|DELETE MY ACCOUNT|Current password|type="email"/);
   const googleOnly = accountDeletionWindowMarkup({ methods: ['google'], productName: 'Cluna Studio' });
   assert.match(googleOnly, /Delete account with Google/);
