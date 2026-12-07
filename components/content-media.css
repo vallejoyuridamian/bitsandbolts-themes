@@ -145,3 +145,40 @@
   }
   .bb-media-set__set img { max-inline-size: 100%; inline-size: 100%; }
 }
+
+/* Image, prompt and edge treatment for interactive examples. */
+.bb-example-showcase {
+  --bb-example-depth: 0 2px 2px color-mix(in srgb, var(--bb-v2-color-surface-scrim) 50%, transparent);
+  /* Two smooth alpha ramps with soft grain. Each edge uses half of the tile. */
+  --bb-example-artwork-grain: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAC8klEQVR42k3VXY/jNBQG4Md23M4Mq0XiDiEhxP//V4C0Ekgg2J22SWxz4ZN0Lqoqlevzfp4kLF69+t4vfvaDz37yqx999smrAt795V+/+82f/vCP/3zxxd8etoyuKxa7u8V3qru7XZLAMNAlDBWruwZkZNXFYljtmi4Z2OPQkBTdxdWLRffQZMvzgmzoRsxcVMkiBwGyRZYsimZVYmCfF3SbXVHsNl2SdT2gT4pkD12zG5Ku6QeCphmyVdPV+NuuHTyt1viVrnnYtIk3Y+gKBrKri6Se4kGSdEmzKYquKFOpQwOSi8VVsltjdjoVqBY0yeKqSDbbRxfmDIZVslgkRT5FzIasotl0pIlwzu5ygLr5z7sRTylY75rk4kWSLBLK/F7iyPBQQ+OsWCzn/GEYeiifVNegEQgmnPnXTz4HmRzzRaxmKrJyUuzyYWM6pbq6Sh5WD/sHD5pkt+uGu7t25CQHyD2Az0Okk8C8YvXVXVGDzGzLecHMQJE1VNlmOynMqDXdwxZRWw+Jp43d7mb1zbuHKtm0iPBEUFxd5HDhqsZTIFgsEZsclaqR0aONi2J6ttuMaKgjyslVVb1a9KhyiUvm/IGrqyqpFlWZRufwucfnYrHbNONEkBU5UtD4ELIPIjYthHtVFC/h/qHBxZuX6OLd3WN68IxyCh1aaJCU08qj+7tvtghys85OHBSS5KIabr66++o22xYDaLosS4YSUT5tTIZulwN2jfylMyXdJnmzSHKoMg4bs6qqsQd6PF/PjdgDIyn877HF+seVliLpuzFrcso4gubDHpfnZ9kPETddlqJSTYpLDwrZ0CTZ7t03N/dZwhxByao3WVZlezRxfCAxt9WmhZSeCIaGzc3DUCKmZXI8NaguugdevDz7+ixttxqSzeoix/4XR6eVPYiIpX7uxGyPvThBl8CQ42nmfrd4le1up9wngh5lubvFCs1B7Yh60j08jAj8y4zS8WrjEjvvzZsab5+nBs83+O5uVy2GzP/M5IAp4lCr5gAAAABJRU5ErkJggg==");
+}
+
+.bb-example-still {
+  position: relative;
+  display: block;
+  flex: 0 1 auto;
+  block-size: 100%;
+  max-inline-size: 48%;
+  aspect-ratio: var(--intro-still-ratio);
+  overflow: hidden;
+  border-radius: var(--bb-radius-sm);
+}
+
+.bb-example-prompt {
+  display: block;
+  max-inline-size: 8.75rem;
+  padding: var(--bb-spacing-3);
+  border: 1px solid var(--bb-v2-color-border-subtle);
+  border-radius: var(--bb-radius-md);
+  color: var(--bb-v2-color-content-primary);
+  background: var(--bb-v2-color-surface-raised);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.bb-example-edge-fade {
+  mask:
+    linear-gradient(black, black) center / calc(100% - 1.9 * var(--bb-example-strip-edge)) 100% no-repeat,
+    var(--bb-example-artwork-grain) left top / calc(2 * var(--bb-example-strip-edge)) 32px repeat-y,
+    var(--bb-example-artwork-grain) right top / calc(2 * var(--bb-example-strip-edge)) 32px repeat-y;
+}

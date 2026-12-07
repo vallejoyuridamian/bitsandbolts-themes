@@ -333,3 +333,27 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.bb-code-snippet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--bb-spacing-2) var(--bb-spacing-3);
+  box-sizing: border-box;
+  inline-size: min(100%, 40rem);
+  min-inline-size: 0;
+  padding: var(--bb-spacing-4);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-v2-color-surface-raised);
+  text-align: start;
+}
+.bb-code-snippet .bb-code-snippet-copy {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.bb-code-snippet code {
+  grid-area: 1 / 1;
+  align-self: center;
+  user-select: all;
+  overflow-wrap: anywhere;
+}

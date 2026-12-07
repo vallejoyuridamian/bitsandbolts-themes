@@ -237,3 +237,21 @@ html:has(.bb-account-access-page) body {
     width: 100%;
   }
 }
+
+.bb-account-funnel__login-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-spacing-2);
+}
+
+.bb-account-funnel__login-row .bb-account-funnel__actions {
+  display: flex;
+  margin-inline-start: auto;
+  padding: 0;
+}
+
+.bb-account-funnel__login-row .bb-workspace-control-button {
+  min-width: auto;
+  width: auto;
+}

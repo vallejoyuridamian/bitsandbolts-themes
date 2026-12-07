@@ -1,4 +1,4 @@
-import { buttonMarkup } from './button.js';
+import { buttonMarkup, semanticActionButtonMarkup } from './button.js';
 import { semanticIconMarkup } from './semantic-icons.js';
 
 function escapeHtml(value) {
@@ -8,6 +8,15 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+export function codeSnippetMarkup({ value, copyLabel, dataset }) {
+  const copy = semanticActionButtonMarkup({ recipe: 'workspace', iconRole: 'content_copy',
+    label: copyLabel, className: 'bb-code-snippet-copy', dataset });
+  return `<div class="bb-code-snippet">
+    ${copy}
+    <code>${escapeHtml(value)}</code>
+  </div>`;
 }
 
 function externalAttributes(model = {}) {

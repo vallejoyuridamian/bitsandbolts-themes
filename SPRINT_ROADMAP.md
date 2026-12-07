@@ -1,6 +1,6 @@
 # Bits and Bolts Themes: Sprint Roadmap
 
-Studio’s acquisition plan records the accepted local Screens, Social and MCP routes, including the shared Theme preview. Damián directs the next onboarding discussion. Hosted delivery and post-migration visual review remain open.
+Studio's acquisition plan owns hosted delivery of the promoted Login, Social and Guest example recipes after local acceptance. Managed Theme assets for the candidate use `0.1.2`.
 
 Shared media-card skeletons, attention pulse and pending text-action feedback have matching generated web and showcase outputs. The owner regenerated Themes and accepted ordinary local Studio Vault and Delete behavior. Local chat-link and new-category acceptance remain parked. Control: ../appscreen-studio/docs/CLUNA_MCP_COMPOSITION_PLAN.md.
 

@@ -40,7 +40,7 @@ test('account deletion uses the Themes window recipe with the linked reauthentic
 
 test('account access composes exact Themes recipes without a modal dialog', () => {
   const markup = accountFunnelAccessMarkup({
-    creationActionLabel: 'for free',
+    creationActionLabel: 'here',
     creationPrompt: "If you don't have an account, you can create one",
     description: 'Log in to your account to continue.',
     fields: [
@@ -51,6 +51,8 @@ test('account access composes exact Themes recipes without a modal dialog', () =
     googleLogoSrc: '/theme/icons/google-logo.svg',
     primaryLabel: 'Log in',
     recoveryLabel: 'Forgot your password?',
+    rememberLabel: 'Keep me signed in',
+    step: 'login',
     title: 'Log in to continue'
   });
 
@@ -63,7 +65,8 @@ test('account access composes exact Themes recipes without a modal dialog', () =
   assert.match(markup, /bb-field__input/);
   assert.match(markup, /class="bb-workspace-control-button" type="submit" data-account-funnel-submit/);
   assert.doesNotMatch(markup, /bb-account-funnel__primary/);
-  assert.match(markup, /<strong>for free<\/strong>/);
+  assert.match(markup, /<strong>here<\/strong><\/button><\/p>/);
+  assert.match(markup, /bb-account-funnel__login-row[^>]*>.*data-account-funnel-remember.*data-account-funnel-submit.*bb-account-funnel__switch/s);
   assert.doesNotMatch(markup, /<dialog|bb-dialog|>G<|class="ms"/);
   assert.doesNotMatch(markup, /bb-account-funnel__notice/);
 });

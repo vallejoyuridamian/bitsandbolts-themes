@@ -2,7 +2,7 @@
 
 The shared pre-paint font gate and native form pending behavior ship on Cluna's MCP consent page. Source, generated web and showcase component bytes match. The owner browser check for first paint and rapid Enter/click remains with [Studio's MCP plan](../appscreen-studio/docs/CLUNA_MCP_COMPOSITION_PLAN.md#recurring-hosted-mcp-tests).
 
-Studio's accepted local MCP onboarding uses the shared display-only Theme summary card. Theme detail title layout and selectable palette hex values are in the matching source, web and showcase components. The Studio acquisition plan owns hosted delivery and the separate login-form review.
+Studio's promoted Login, Social post and reel, and Guest examples use canonical Themes recipes. Managed Sites assets for the candidate use Theme version `0.1.2`. Damián accepted the promoted Login and corrected Guest overview in local Chrome. Studio's acquisition plan owns hosted delivery.
 
 The Neuro first-party family was generated locally. Damián accepted Neuro in Studio. The Studio acquisition plan records the shared named-font CSS correction and its Chrome evidence.
 

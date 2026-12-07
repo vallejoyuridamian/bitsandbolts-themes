@@ -9,9 +9,10 @@ import { bindAccountPasswordVisibility, clearFieldError, showFieldError, clearCo
 const GOOGLE_LOGO_SRC = '/theme/icons/google-logo.svg';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function normalizedRequest(detail = {}) {
+function normalizedRequest(detail, cancelLabel) {
   const copy = detail.copy ?? {};
   return Object.freeze({
+    cancelLabel: String(detail.cancelLabel || cancelLabel),
     actionPhrase: String(copy.actionPhrase || 'continue'),
     capability: String(detail.capability || 'account'),
     description: String(copy.description || 'Log in to your account to continue.'),
@@ -185,7 +186,7 @@ export function createAccountFunnelController({
     return push('signup', (body) => {
       body.innerHTML = accountFunnelAccessMarkup({
         backLabel: 'Back to log in',
-        cancelLabel,
+        cancelLabel: activeRequest?.cancelLabel ?? cancelLabel,
         consentLabel: flow.signupConsentLabel,
         externalLinks: flow.externalLinks || [],
         externalLinkContent: flow.externalLinkContent || [],
@@ -257,7 +258,7 @@ export function createAccountFunnelController({
     return push('recovery', (body) => {
       body.innerHTML = accountFunnelAccessMarkup({
         backLabel: 'Back to log in',
-        cancelLabel,
+        cancelLabel: activeRequest?.cancelLabel ?? cancelLabel,
         description: flow.recoveryDescription,
         fields: [
           { autocomplete: 'email', id: 'accountFunnelRecoveryEmail', label: 'Email', name: 'email', type: 'email' }
@@ -286,8 +287,8 @@ export function createAccountFunnelController({
 
   function renderLogin(body) {
     body.innerHTML = accountFunnelAccessMarkup({
-      cancelLabel,
-      creationActionLabel: 'for free',
+      cancelLabel: activeRequest?.cancelLabel ?? cancelLabel,
+      creationActionLabel: 'here',
       creationPrompt: "If you don't have an account, you can create one",
       description: flow.loginDescription,
       fields: [
@@ -336,7 +337,7 @@ export function createAccountFunnelController({
   }
 
   function open(detail = {}) {
-    activeRequest = normalizedRequest(detail);
+    activeRequest = normalizedRequest(detail, cancelLabel);
     emailDraft = '';
     flow.reset?.();
     return floatingWindowStackController.open({
