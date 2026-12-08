@@ -601,6 +601,7 @@
 
 .bb-interface-action:is(:hover, :focus-visible:where(:root:not([data-bb-focus-origin="pointer"]) *), [data-specimen-state="hover"], [data-specimen-state="focusVisible"]):not(:disabled):where(:not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"])),
 .bb-interface-controls button:where(:not(.theme-swatch):not([data-bb-theme-control]):not(.bb-workspace-stage-surface)):is(:hover, :focus-visible:where(:root:not([data-bb-focus-origin="pointer"]) *)):not(:disabled):where(:not(.active):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"])),
+.bb-interface-controls .bb-segmented-control--popover > .bb-segmented-control__item[aria-expanded]:is(:hover, :focus-visible:where(:root:not([data-bb-focus-origin="pointer"]) *)):not(:disabled),
 .bb-workspace-tab:is(:hover, :focus-visible:where(:root:not([data-bb-focus-origin="pointer"]) *)):where(:not(:disabled):not([aria-selected="true"])),
 .bb-workspace-control-button:is(:hover, :focus-visible:where(:root:not([data-bb-focus-origin="pointer"]) *)):where(:not(:disabled):not([aria-pressed="true"]):not(.active)),
 .bb-workspace-tab[data-specimen-state="hover"],
@@ -1165,6 +1166,15 @@ input.bb-workspace-control-input.bb-workspace-control-input[type="number"]:focus
   align-items: center;
   gap: var(--bb-spacing-2);
   min-width: 0;
+}
+
+.bb-color-palette__row[hidden] {
+  display: none;
+}
+
+.bb-color-palette__footer {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .bb-color-palette__label {

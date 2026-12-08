@@ -431,7 +431,13 @@ test('layout editor color palette owns labeled rows, aligned swatches, and exact
     originalMarkup: '<button data-original></button>',
     originalLabel: 'None',
     projectMarkup: '<button data-project></button>',
-    themeMarkup: swatch
+    themeMarkup: swatch,
+    shadeRows: {
+      lighter1: '<button>One lighter</button>',
+      lighter2: '<button>Two lighter</button>',
+      darker1: '<button>One darker</button>',
+      darker2: '<button>Two darker</button>'
+    }
   });
   const interfaceCss = await readFile(new URL('../components/interface-primitives.css', import.meta.url), 'utf8');
 
@@ -444,10 +450,25 @@ test('layout editor color palette owns labeled rows, aligned swatches, and exact
   assert.ok(markup.indexOf('>None<') < markup.indexOf('>Theme<'));
   assert.ok(markup.indexOf('>Theme<') < markup.indexOf('>On top<'));
   assert.ok(markup.indexOf('>On top<') < markup.indexOf('>Project<'));
+  assert.deepEqual([...markup.matchAll(/role="group" aria-label="([^"]+)"/g)].map(match => match[1]), [
+    'None colors', 'Two steps lighter colors', 'One step lighter colors', 'Theme colors',
+    'One step darker colors', 'Two steps darker colors', 'On top colors', 'Project colors'
+  ]);
   assert.match(markup, /role="group" aria-label="Theme colors"/);
   assert.match(interfaceCss, /\.bb-color-palette \{/);
   assert.match(interfaceCss, /\.bb-color-palette__row \{/);
   assert.match(interfaceCss, /grid-template-columns: 48px minmax\(0, 1fr\);/);
   assert.match(interfaceCss, /\.bb-color-palette__swatches \{/);
   assert.match(interfaceCss, /grid-template-columns: repeat\(4, 30px\);/);
+});
+
+test('palette disclosure uses the shared unfilled popover recipe', async () => {
+  const markup = layoutTextEditorColorPaletteMarkup({ shadeRows: { lighter1: '<button>Shade</button>' } });
+  const css = await readFile(new URL('../components/segmented-control.css', import.meta.url), 'utf8');
+  assert.match(markup, /bb-segmented-control bb-segmented-control--popover bb-segmented-control--unfilled/);
+  const unfilled = css.match(/\.bb-segmented-control\.bb-segmented-control--unfilled,[^}]+\}/)?.[0];
+  assert.match(unfilled, /background: transparent/);
+  const popover = css.match(/\.bb-segmented-control--popover\.bb-segmented-control--unfilled \{[^}]+\}/)?.[0];
+  assert.match(popover, /--bb-interface-button-hover-background: transparent/);
+  assert.match(popover, /--bb-interface-button-hover-shadow: none/);
 });

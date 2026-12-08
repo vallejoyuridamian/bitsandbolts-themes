@@ -1,5 +1,11 @@
 // Authored roles and their transient presentation share this contract.
 export const THEME_COLOR_ROLES = Object.freeze(['primary', 'secondary', 'accent', 'neutral']);
+export const THEME_COLOR_SHADE_ROLES = Object.freeze({
+  lighter1: Object.freeze({ direction: 'lighter', distance: 1, label: 'One step lighter' }),
+  lighter2: Object.freeze({ direction: 'lighter', distance: 2, label: 'Two steps lighter' }),
+  darker1: Object.freeze({ direction: 'darker', distance: 1, label: 'One step darker' }),
+  darker2: Object.freeze({ direction: 'darker', distance: 2, label: 'Two steps darker' })
+});
 export const THEME_FONT_ROLE_OPTIONS = Object.freeze([
   Object.freeze({ label: 'Signature', role: 'signature', requiredInCatalog: false, value: 'var(--bb-font-family-signature)' }),
   Object.freeze({ label: 'Interface', role: 'interface', requiredInCatalog: true, value: 'var(--bb-font-family-interface)' }),

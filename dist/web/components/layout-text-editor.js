@@ -3,6 +3,7 @@ import { semanticActionButtonMarkup } from './button.js';
 import { LAYOUT_GAP_PRESETS, normalizeLayoutGapPresetId } from './layout-spacing.js';
 import { semanticIconMarkup } from './semantic-icons.js';
 import { toolbarPopoverNumericFieldMarkup } from './toolbar-popover.js';
+import { THEME_COLOR_SHADE_ROLES } from './theme-roles.js';
 import { workspaceSectionSummaryMarkup } from './workspace-section.js';
 
 const ROOT_CLASS = 'bb-layout-text-editor';
@@ -108,11 +109,12 @@ export function layoutTextEditorColorSwatchMarkup({
 
 function layoutTextEditorColorPaletteRowMarkup({
   label = '',
-  markup = ''
+  markup = '',
+  shade = false
 } = {}) {
   const resolvedMarkup = String(markup || '').trim();
   if (!resolvedMarkup) return '';
-  return `<div class="bb-color-palette__row" role="group" aria-label="${escapeHtml(label)} colors"><span class="bb-color-palette__label">${escapeHtml(label)}</span><div class="bb-color-palette__swatches">${resolvedMarkup}</div></div>`;
+  return `<div class="bb-color-palette__row" role="group" aria-label="${escapeHtml(label)} colors"${shade ? ' data-bb-color-palette-shade hidden' : ''}><span class="bb-color-palette__label">${shade ? '' : escapeHtml(label)}</span><div class="bb-color-palette__swatches">${resolvedMarkup}</div></div>`;
 }
 
 export function layoutTextEditorColorPaletteMarkup({
@@ -120,15 +122,35 @@ export function layoutTextEditorColorPaletteMarkup({
   originalMarkup = '',
   originalLabel = 'Original',
   projectMarkup = '',
-  themeMarkup = ''
+  themeMarkup = '',
+  shadeRows = {}
 } = {}) {
+  const shades = { lighter: [], darker: [] };
+  for (const [step, { direction, label }] of Object.entries(THEME_COLOR_SHADE_ROLES)) {
+    const row = layoutTextEditorColorPaletteRowMarkup({ label, markup: shadeRows[step], shade: true });
+    if (row) shades[direction].push(row);
+  }
   const rows = [
     layoutTextEditorColorPaletteRowMarkup({ label: originalLabel, markup: originalMarkup }),
+    ...shades.lighter.reverse(),
     layoutTextEditorColorPaletteRowMarkup({ label: 'Theme', markup: themeMarkup }),
+    ...shades.darker,
     layoutTextEditorColorPaletteRowMarkup({ label: 'On top', markup: onTopMarkup }),
     layoutTextEditorColorPaletteRowMarkup({ label: 'Project', markup: projectMarkup })
   ].filter(Boolean);
-  return `<div class="bb-color-palette">${rows.join('')}</div>`;
+  const footer = shades.lighter.length || shades.darker.length
+    ? `<div class="bb-color-palette__footer bb-interface-controls"><div class="bb-segmented-control bb-segmented-control--popover bb-segmented-control--unfilled"><button class="bb-segmented-control__item" type="button" data-bb-color-palette-toggle aria-expanded="false">Expand palette</button></div></div>`
+    : '';
+  return `<div class="bb-color-palette">${rows.join('')}${footer}</div>`;
+}
+
+export function setLayoutTextEditorColorPaletteExpanded(button, expanded) {
+  const root = button?.closest?.('.bb-color-palette');
+  if (!root) return false;
+  for (const row of root.querySelectorAll(':scope > [data-bb-color-palette-shade]')) row.hidden = !expanded;
+  button.setAttribute('aria-expanded', String(expanded));
+  button.textContent = expanded ? 'Collapse palette' : 'Expand palette';
+  return true;
 }
 
 export function colorPaletteSectionMarkup({ label = '', paletteMarkup = '', attributes = {} } = {}) {

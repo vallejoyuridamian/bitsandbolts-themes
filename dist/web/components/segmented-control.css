@@ -61,10 +61,17 @@
   padding: 4px 12px;
 }
 
-.bb-segmented-control--unfilled,
+.bb-segmented-control.bb-segmented-control--unfilled,
 .bb-segmented-control--unfilled > .bb-segmented-control__item,
 .bb-segmented-control--unfilled > .bb-segmented-control__item.active {
   background: transparent;
+}
+
+.bb-segmented-control--popover.bb-segmented-control--unfilled {
+  --bb-interface-button-hover-background: transparent;
+  --bb-interface-button-hover-shadow: none;
+  --bb-interface-button-pressed-background: transparent;
+  --bb-interface-button-pressed-shadow: none;
 }
 
 .bb-segmented-control--unfilled > .bb-segmented-control__item,

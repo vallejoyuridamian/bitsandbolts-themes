@@ -67,7 +67,7 @@ export function createFloatingWindowStackController({
         stackViewId: view.id
       },
       source: view.source || record.source,
-      onRequestClose: record.onRequestClose,
+      onRequestClose: view.onRequestClose ?? record.onRequestClose,
       onClose: ({ reason: closeReason = 'floating-window-closed' } = {}) => {
         notifyClosed(record, closeReason);
       },
@@ -145,6 +145,7 @@ export function createFloatingWindowStackController({
   function push(id, {
     ariaLabel = '',
     context = {},
+    onRequestClose = null,
     renderContent = null,
     source = 'floating-window-stack',
     viewId = ''
@@ -163,6 +164,7 @@ export function createFloatingWindowStackController({
       ariaLabel: ariaLabel || record.ariaLabel,
       context,
       id: nextId,
+      onRequestClose,
       renderContent,
       source
     });

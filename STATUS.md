@@ -1,5 +1,7 @@
 # Bits and Bolts Themes: Status
 
+Preserve the published managed Theme `0.1.3` asset bytes. Studio compiles the shared palette and window controllers into the current frontend. Source, web and showcase copies of these components match. Studio owns the remaining hosted visual checks. [Studio release evidence](../appscreen-studio/docs/CLUNA_DEPLOYMENT_STATE.md#current-studio-window-release)
+
 The shared pre-paint font gate and native form pending behavior ship on Cluna's MCP consent page. Source, generated web and showcase component bytes match. The owner browser check for first paint and rapid Enter/click remains with [Studio's MCP plan](../appscreen-studio/docs/CLUNA_MCP_COMPOSITION_PLAN.md#recurring-hosted-mcp-tests).
 
 Studio's promoted Login, Social post and reel, and Guest examples use canonical Themes recipes. Managed Sites assets for the candidate use Theme version `0.1.2`. Damián accepted the promoted Login and corrected Guest overview in local Chrome. Studio's acquisition plan owns hosted delivery.

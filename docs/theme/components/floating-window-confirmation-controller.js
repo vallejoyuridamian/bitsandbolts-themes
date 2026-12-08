@@ -89,6 +89,11 @@ export function createFloatingWindowConfirmationController({
       context,
       id,
       onClose: ({ reason = 'floating-window-closed' } = {}) => finish(reason),
+      onRequestClose: parentWindow?.returnOnDismiss ? ({ reason }) => {
+        if (!['escape', 'close-button', 'outside-pointer'].includes(reason)) return true;
+        if (!confirmButton?.disabled) close(reason);
+        return false;
+      } : null,
       renderContent: (body) => {
         function showFailure(feedback = {}, retryDecision = null) {
           const failure = {
@@ -193,7 +198,7 @@ export function createFloatingWindowConfirmationController({
               const accepted = await callback?.();
               if (finished || activeRequestId !== requestId) return;
               if (accepted === false || accepted?.accepted === false) {
-                showFailure(accepted?.failure ?? (accepted?.message ? { description: accepted.message } : {}), { callback, name });
+                showFailure(accepted?.failure, { callback, name });
                 confirmButton.disabled = false;
                 if (backButton) backButton.disabled = false;
                 if (cancelButton) cancelButton.disabled = false;
@@ -202,6 +207,7 @@ export function createFloatingWindowConfirmationController({
                   context,
                   decision: name,
                   downstreamOwner,
+                  ...(accepted?.message && { message: String(accepted.message) }),
                   outcome: String(accepted?.outcome || 'downstream-owner-rejected'),
                   requestId,
                   source,
